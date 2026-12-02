@@ -58,7 +58,7 @@ node scripts/install-local.mjs --profile desktop
 
 | 工具 | 用途 | 典型消耗 |
 |---|---|---|
-| `memo_init` | 创建备忘录骨架（已存在则拒绝覆盖） | 一行确认 |
+| `memo_init` | 创建备忘录骨架；已存在则拒绝，`force=true` 先备份再覆盖 | 一行确认 |
 | `memo_guide` | 《备忘录使用规范》：分区、写什么写哪、追加规矩 | ~1k tok |
 | `memo_outline` | 目录：节号 / 标题 / 行号 / 字符数 / 估算 token；`q` 可按标题过滤 | ~600 tok |
 | `memo_section` | 按节号取原文 | 0.5~4k tok |
@@ -290,7 +290,8 @@ node scripts/preview/screenshot.mjs   # 用无头 Edge 截图面板（离线，�
 - **只依赖 DSH 提供的 `tools`、`webServer`、`slots` 服务**，不 spawn 任何外部进程，不需要 Python / CLI / 本地服务
 - `webServer` 缺失时工具照常可用，只是没有面板和动画
 - 面板端点只放行本机请求（`127.0.0.1` / `localhost`）
-- 精简版和备份都写在备忘录同目录：`MEMO.lite.md` 和 `memo-backups/`
+- 精简版写在备忘录同目录：`MEMO.lite.md`
+- `memo_append` 的备份进 `memo-backups/`；`memo_init` 的备份是同目录的 `MEMO.md.bak-<时间戳>`
 
 ---
 
