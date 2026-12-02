@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.zip
+*.log
+scripts/preview/fixture.js
+scripts/preview/*.png
+*.tgz
+Thumbs.db
+.DS_Store
