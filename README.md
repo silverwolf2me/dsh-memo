@@ -21,10 +21,19 @@ AI 助手在长期工作中会攒出一份越来越大的备忘录（一份长�
 
 ## 安装
 
+> **先确认你的 profile 名**：下面命令里的 `desktop` 只是 DSH 的常见默认值，**你的机器上不一定叫这个**。
+> 看一下 profile 目录里的子目录名，把命令里的 `desktop` 换成你自己的：
+>
+> - Windows：`dir %USERPROFILE%\.dsh\profiles`
+> - Linux / macOS：`ls ~/.dsh/profiles`
+>
+> 名字对不上会直接报找不到 profile，不会装坏任何东西，但白折腾一次。
+
 ### 从 GitHub 安装（推荐）
 
 ```bash
 # dsh 可执行文件路径以你的安装位置为准
+# 把 desktop 换成你自己的 profile 名
 dsh plugin --profile desktop add "github:silverwolf2me/dsh-memo"
 ```
 
@@ -37,8 +46,8 @@ dsh plugin --profile desktop add "github:silverwolf2me/dsh-memo"
 已经 clone 到本地时，仓库里的 `scripts/install-local.mjs` 会改 profile 的 `package.json`、补 `pnpm-lock` 条目、建软链：
 
 ```powershell
+# 把 desktop 换成你自己的 profile 名；不传参数时脚本默认用 desktop
 node scripts/install-local.mjs --profile desktop
-# 或者不传参数，默认就是 desktop
 ```
 
 它只动 profile 的 `package.json` / `pnpm-lock.yaml` / `node_modules` 三处，每步先备份；某一步失败不继续。
