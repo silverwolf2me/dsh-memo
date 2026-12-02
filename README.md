@@ -38,6 +38,7 @@ dsh plugin --profile desktop add "github:silverwolf2me/dsh-memo"
 
 ```powershell
 node scripts/install-local.mjs --profile desktop
+# 或者不传参数，默认就是 desktop
 ```
 
 它只动 profile 的 `package.json` / `pnpm-lock.yaml` / `node_modules` 三处，每步先备份；某一步失败不继续。

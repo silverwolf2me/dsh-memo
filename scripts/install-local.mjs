@@ -18,7 +18,23 @@ import os from 'node:os'
 
 const NAME = 'dsh-memo'
 const pluginDir = path.resolve(import.meta.dirname, '..')
-const profile = path.resolve(process.argv[2] || path.join(os.homedir(), '.dsh', 'profiles', 'desktop'))
+
+// 参数：--profile <名字|路径>，或直接给路径；都不给就用本机默认 profile
+function pickProfileArg(argv) {
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i]
+    if (a === '--profile' || a === '-p') return argv[i + 1] || ''
+    if (!a.startsWith('-')) return a
+  }
+  return ''
+}
+const profileArg = pickProfileArg(process.argv.slice(2))
+const profile = path.resolve(
+  profileArg === ''
+    ? path.join(os.homedir(), '.dsh', 'profiles', 'desktop')
+    : (profileArg.includes('/') || profileArg.includes('\\')
+      ? profileArg
+      : path.join(os.homedir(), '.dsh', 'profiles', profileArg)))
 const stamp = new Date().toISOString().replace(/[:.]/g, '-')
 const backupDir = path.join(profile, '_backup-memo-' + stamp)
 
