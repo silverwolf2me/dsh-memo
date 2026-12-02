@@ -7,6 +7,8 @@
  */
 
 import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import { makeFixture, makeCrlfCopy, cleanupFixture } from './test-fixture.mjs'
 import { createMemo } from '../lib/memo-core.js'
 
@@ -118,6 +120,25 @@ const raw = fs.readFileSync(crlfFile, 'utf8')
 check('crlf append ok', c1.ok === true)
 check('crlf preserved', /\r\n/.test(raw))
 check('no lone LF', !/[^\r]\n/.test(raw.slice(0, -1)))
+
+/* 12. missing file + init */
+console.log('[12] missing file + init')
+const ghostDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dshmemo-init-'))
+const ghostFile = path.join(ghostDir, 'MEMO.md')
+const ghost = createMemo(ghostFile)
+let ghostErr = null
+try { ghost.outline({ depth: 2 }) } catch (e) { ghostErr = e }
+check('missing file throws MEMO_MISSING', ghostErr !== null && ghostErr.code === 'MEMO_MISSING', String(ghostErr && ghostErr.code))
+const template = fs.readFileSync(new URL('../templates/MEMO.example.md', import.meta.url), 'utf8')
+const init1 = ghost.init(template)
+check('init creates file', init1.ok === true && fs.existsSync(ghostFile), String(init1.text).slice(0, 50))
+check('init result parses', ghost.info().sections >= 4, String(ghost.info().sections))
+const init2 = ghost.init(template)
+check('init refuses overwrite', init2.ok === false, String(init2.text).slice(0, 40))
+const init3 = ghost.init(template, { force: true })
+check('init force works', init3.ok === true)
+check('force leaves backup', fs.readdirSync(ghostDir).some((f) => f.includes('.bak-')))
+fs.rmSync(ghostDir, { recursive: true, force: true })
 
 cleanupFixture(fx.dir)
 

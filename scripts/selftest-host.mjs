@@ -11,6 +11,7 @@
  * ============================================================================
  */
 
+import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import { apply } from '../lib/index.js'
@@ -63,8 +64,8 @@ apply(root, { file: fx.file })
 console.log('[tools]')
 const names = tools.map((t) => t.name)
 console.log('    ' + names.join(', '))
-check('11 tools registered', tools.length === 11, String(tools.length))
-for (const name of ['memo_guide', 'memo_outline', 'memo_section', 'memo_search', 'memo_project', 'memo_quick', 'memo_status', 'memo_playbook', 'memo_append', 'memo_lite', 'memo_compact']) {
+check('12 tools registered', tools.length === 12, String(tools.length))
+for (const name of ['memo_guide', 'memo_init', 'memo_outline', 'memo_section', 'memo_search', 'memo_project', 'memo_quick', 'memo_status', 'memo_playbook', 'memo_append', 'memo_lite', 'memo_compact']) {
   check('has ' + name, names.includes(name))
 }
 
@@ -151,6 +152,28 @@ check('non-local request refused', badRes.code === 403, 'code=' + badRes.code)
 
 console.log('')
 console.log('==============================================')
+/* 缺失文件 → 引导 → memo_init */
+const ghostDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dshmemo-host-'))
+const tools2 = []
+const root2 = {
+  logger: { info() {}, warn() {}, error() {} },
+  inject(services, cb) {
+    if (services.includes('tools')) {
+      cb({ tools: { register(t) { tools2.push(t) } }, inject() {}, on() {}, effect(fn) { fn(); return () => {} } })
+    }
+  },
+}
+apply(root2, { file: path.join(ghostDir, 'MEMO.md') })
+const outTool = tools2.find((t) => t.name === 'memo_outline')
+const outVal = await outTool.execute({ depth: 2 })
+check('missing memo gives guidance', String(outVal.text).includes('备忘录不存在') && String(outVal.text).includes('memo_init'), String(outVal.text).slice(0, 40))
+const initTool = tools2.find((t) => t.name === 'memo_init')
+const initVal = await initTool.execute({})
+check('memo_init via tool works', initVal.chars > 0 && fs.existsSync(path.join(ghostDir, 'MEMO.md')), String(initVal.text).slice(0, 40))
+const out2 = await outTool.execute({ depth: 2 })
+check('tools work after init', String(out2.text).includes('§') || String(out2.text).includes('MEMO'), String(out2.text).slice(0, 30))
+fs.rmSync(ghostDir, { recursive: true, force: true })
+
 cleanupFixture(fx.dir)
 console.log('PASS ' + pass + ' / FAIL ' + fail)
 console.log('==============================================')

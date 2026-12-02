@@ -43,12 +43,22 @@ node scripts/install-local.mjs --profile desktop
 
 它只动 profile 的 `package.json` / `pnpm-lock.yaml` / `node_modules` 三处，每步先备份；某一步失败不继续。
 
+### 第一次用：建一份备忘录
+
+插件本身**不会自动创建** `MEMO.md`。装好后如果还没有备忘录：
+
+1. 调用 `memo_init` —— 按插件自带模板创建 `~/.dsh/MEMO.md`（已存在时拒绝覆盖，不会动你的文件）
+2. 或者手动把 `templates/MEMO.example.md` 复制到 `~/.dsh/MEMO.md`
+
+建好之后 `memo_outline` 就能看到目录，其余工具随之可用。
+
 ---
 
 ## 工具（模型用）
 
 | 工具 | 用途 | 典型消耗 |
 |---|---|---|
+| `memo_init` | 创建备忘录骨架（已存在则拒绝覆盖） | 一行确认 |
 | `memo_guide` | 《备忘录使用规范》：分区、写什么写哪、追加规矩 | ~1k tok |
 | `memo_outline` | 目录：节号 / 标题 / 行号 / 字符数 / 估算 token；`q` 可按标题过滤 | ~600 tok |
 | `memo_section` | 按节号取原文 | 0.5~4k tok |
