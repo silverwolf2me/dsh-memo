@@ -1,4 +1,4 @@
-# dsh-memo —— bundle 自己的补丁层
+# lv999-dsh-memo —— bundle 自己的补丁层
 #
 # 只负责把插件本体的 host 行插进来；不碰 profile 的 package.json。
 #
@@ -7,7 +7,7 @@
 #   tokenChars  token 估算系数（中英混排经验值 3.2 字符 ≈ 1 token，只用于展示）
 - insert:
     - id: memo
-      name: 'dsh-memo'
+      name: 'lv999-dsh-memo'
       config:
         # file: '~/.dsh/MEMO.md'   # 留空即用默认值；换工作区备忘录就填绝对路径
         tokenChars: 3.2

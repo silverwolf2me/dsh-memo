@@ -1,4 +1,4 @@
-# dsh-memo
+# Lv.999魔改MEMO
 
 给 DSH（DeepSeek Harness）加一组**按需查备忘录**的工具，外加一个会围着书架转圈、抽书查看的小动画。
 
@@ -29,12 +29,20 @@ AI 助手在长期工作中会攒出一份越来越大的备忘录（一份长�
 >
 > 名字对不上会直接报找不到 profile，不会装坏任何东西，但白折腾一次。
 
-### 从 GitHub 安装（推荐）
+### 从 npm 安装（国内推荐，走镜像）
+
+```bash
+# 把 desktop 换成你自己的 profile 名
+dsh plugin --profile desktop add lv999-dsh-memo
+```
+
+指定版本：`lv999-dsh-memo@0.3.0`。
+
+### 从 GitHub 安装
 
 ```bash
 # dsh 可执行文件路径以你的安装位置为准
-# 把 desktop 换成你自己的 profile 名
-dsh plugin --profile desktop add "github:silverwolf2me/dsh-memo"
+dsh plugin --profile desktop add "github:silverwolf2me/dsh-memo#v0.3.0"
 ```
 
 也可以在 DSH 的插件管理里贴 `github:silverwolf2me/dsh-memo`。
@@ -273,7 +281,7 @@ client 侧：每 1.4 秒拉 /api/memo/ping.json
 ```yaml
 - insert:
     - id: memo
-      name: 'dsh-memo'
+      name: 'lv999-dsh-memo'
       config:
         # file: ''        # 留空 = 自动取 ~/.dsh/MEMO.md
         tokenChars: 3.2   # token 估算系数（中英混排经验值，只用于展示）

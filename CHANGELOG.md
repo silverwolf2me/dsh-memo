@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04
+
+### 变更
+- 包名改为 `lv999-dsh-memo`（`dsh-memo` 在 npm 上已被他人占用）
+- 同步更新 `cordis.patch.yml` 的模块名、README 安装说明
+- 新增 npm 安装渠道：`dsh plugin add lv999-dsh-memo`
+
 ## 0.2.3 — 2026-12-03
 
 ### 调整
