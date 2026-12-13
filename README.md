@@ -36,13 +36,13 @@ AI 助手在长期工作中会攒出一份越来越大的备忘录（一份长�
 dsh plugin --profile desktop add lv999-dsh-memo
 ```
 
-指定版本：`lv999-dsh-memo@0.3.0`。
+指定版本：`lv999-dsh-memo@0.3.2`。
 
 ### 从 GitHub 安装
 
 ```bash
 # dsh 可执行文件路径以你的安装位置为准
-dsh plugin --profile desktop add "github:silverwolf2me/dsh-memo#v0.3.0"
+dsh plugin --profile desktop add "github:silverwolf2me/dsh-memo#v0.3.2"
 ```
 
 也可以在 DSH 的插件管理里贴 `github:silverwolf2me/dsh-memo`。

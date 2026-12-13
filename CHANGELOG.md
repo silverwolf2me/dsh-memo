@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — 2026-12-13
+
+### 修复
+- 客户端模块注册 id 与包名不一致：`lib/client.js` 仍写 `id: 'dsh-memo'`，DSH 0.3.0-rc.1 的 `@deepseek-ai/dsh-client-modules` 按包名 `lv999-dsh-memo` 校验注册，加载后报 `loaded without registering "lv999-dsh-memo" via __ModuleLoader__.load`，右上角 memo 面板不渲染。改为 `id: 'lv999-dsh-memo'`。
+
 ## 0.3.1 — 2026-12-06
 
 ### 新增
