@@ -58,14 +58,14 @@ const root = {
 const fx = makeFixture()
 console.log('plugin = ' + path.resolve(import.meta.dirname, '..'))
 console.log('fixture = ' + fx.file)
-apply(root, { file: fx.file, selfMemoDir: path.join(fx.dir, 'self-memo') })
+apply(root, { file: fx.file })
 
 /* ------------------------------------------------------------------ 工具 ---- */
 console.log('[tools]')
 const names = tools.map((t) => t.name)
 console.log('    ' + names.join(', '))
-check('15 tools registered', tools.length === 15, String(tools.length))
-for (const name of ['memo_guide', 'memo_init', 'memo_outline', 'memo_section', 'memo_search', 'memo_project', 'memo_quick', 'memo_status', 'memo_playbook', 'memo_append', 'memo_lite', 'memo_compact', 'selfmemo_save', 'selfmemo_search', 'selfmemo_list']) {
+check('12 tools registered', tools.length === 12, String(tools.length))
+for (const name of ['memo_guide', 'memo_init', 'memo_outline', 'memo_section', 'memo_search', 'memo_project', 'memo_quick', 'memo_status', 'memo_playbook', 'memo_append', 'memo_lite', 'memo_compact']) {
   check('has ' + name, names.includes(name))
 }
 
@@ -90,9 +90,6 @@ const results = await (async () => {
   out.section = await runTool('memo_section', { section: '0.2' })
   out.status = await runTool('memo_status', {})
   out.playbook = await runTool('memo_playbook', { name: 'download' })
-  out.smSave = await runTool('selfmemo_save', { title: '测试项目', kind: 'project', summary: '演示摘要', details: '细节 18080', pitfalls: '坑', tags: ['自测'] })
-  out.smSearch = await runTool('selfmemo_search', { query: '测试项目' })
-  out.smList = await runTool('selfmemo_list', { limit: 5 })
   return out
 })()
 
@@ -104,9 +101,6 @@ check('memo_project 示例 → 3.1', results.project.value.section === '3.1')
 check('memo_section 0.2', results.section.value.text.includes('18080'))
 check('memo_status has table', results.status.value.text.includes('示例项目'))
 check('memo_playbook download', results.playbook.value.text.includes('Download + verify'))
-check('selfmemo_save ok', results.smSave.value.text.includes('已保存'))
-check('selfmemo_search hits', results.smSearch.value.hits >= 1 && results.smSearch.value.text.includes('测试项目'))
-check('selfmemo_list shows record', results.smList.value.text.includes('测试项目'))
 check('render returns text block', results.ports.rendered[0] && results.ports.rendered[0].type === 'text')
 
 /* --------------------------------------------------------------- 端点 ---- */
@@ -169,7 +163,7 @@ const root2 = {
     }
   },
 }
-apply(root2, { file: path.join(ghostDir, 'MEMO.md'), selfMemoDir: path.join(ghostDir, 'self-memo') })
+apply(root2, { file: path.join(ghostDir, 'MEMO.md') })
 const outTool = tools2.find((t) => t.name === 'memo_outline')
 const outVal = await outTool.execute({ depth: 2 })
 check('missing memo gives guidance', String(outVal.text).includes('备忘录不存在') && String(outVal.text).includes('memo_init'), String(outVal.text).slice(0, 40))

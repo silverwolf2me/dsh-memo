@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-24
+
+### 变更（破坏性）
+- **移除 Self-memo 专用记录库**：删除 `lib/self-memo-store.js`、`~/.dsh/self-memo/records.json` 与 host 工具 `selfmemo_save` / `selfmemo_search` / `selfmemo_list`（工具数回到 12 个，`selfMemoDir` 配置取消）；跨工作区检索统一用 `memo_search` 查全局 MEMO。
+- **Self-memo 挂件改为「复盘 → 按归属自动写入 MEMO → 询问项目/任务信息记到哪里」**：跨工作区通用的经验写全局 MEMO §1 对应子节；只在本工作区有用的经验写当前工作区 MEMO 项目节（不污染其他工作区）；项目/任务信息默认记本工作区 MEMO，也可选记全局 MEMO §3 或不记。
+- 旧的 `records.json` 不再读写（其他用户磁盘上的文件原样保留，可按需手动迁入 MEMO；本机 8 条已迁入对应工作区 MEMO）。
+
 ## 0.4.0 — 2026-12-21
 
 ### 新增
